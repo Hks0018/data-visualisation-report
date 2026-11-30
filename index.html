@@ -2648,7 +2648,7 @@ VIEWS.pmc = lazyP({
   detail: r => [
     h('div', { class: 'bubble me' }, r.prompt),
     h('h3', null, r.cite || '(no citation)'),
-    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Prompt type', r.ptype], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Citation URL', r.url ? link(r.url) : ''], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
+    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Prompt type', r.ptype], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
     h('div', { class: 'frow' },
       r.dom ? h('button', { class: 'btn', onclick: () => jump('pmc', c => pickMulti(c, 'dom', r.dom)) }, 'All citations for this domain') : null,
       h('button', { class: 'btn', onclick: () => jump('pmc', c => pickMulti(c, 'prm', String(r.pn))) }, 'All citations for this prompt')),
@@ -2970,7 +2970,7 @@ VIEWS.bmc = lazyP({
   detail: r => [
     h('div', { class: 'bubble me' }, r.prompt),
     h('h3', null, r.cite || '(no citation)'),
-    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Citation URL', r.url ? link(r.url) : ''], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
+    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
     h('div', { class: 'frow' },
       r.dom ? h('button', { class: 'btn', onclick: () => jump('bmc', c => pickMulti(c, 'dom', r.dom)) }, 'All citations for this domain') : null,
       h('button', { class: 'btn', onclick: () => jump('bmc', c => pickMulti(c, 'prm', String(r.pn))) }, 'All citations for this prompt')),
@@ -3294,7 +3294,7 @@ VIEWS.nmc = lazyP({
   detail: r => [
     h('div', { class: 'bubble me' }, r.prompt),
     h('h3', null, r.cite || '(no citation)'),
-    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Citation URL', r.url ? link(r.url) : ''], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
+    dl([['#', mono(r.pn)], ['Brand coverage %', r.pcov == null ? '' : r.pcov + '%'], ['Provider', r.prov], ['Brand mentioned', r.yes], ['Brand mentions', r.bm], ['Tag basis', r.basis], ['Brand sentiment', r.fav ? stag(r.fav) : ''], ['Sentiment score', r.score], ['Page sentiment', r.psent ? stag(r.psent) : 'Not checked'], ['Page score', r.pscore], ['Citation', r.cite], ['Published', r.pub], ['Domain', r.dom], ['Website type', r.wt], ['Cited page of', r.of], ['No.', mono(r.r)]]),
     h('div', { class: 'frow' },
       r.dom ? h('button', { class: 'btn', onclick: () => jump('nmc', c => pickMulti(c, 'dom', r.dom)) }, 'All citations for this domain') : null,
       h('button', { class: 'btn', onclick: () => jump('nmc', c => pickMulti(c, 'prm', String(r.pn))) }, 'All citations for this prompt')),
