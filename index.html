@@ -3103,6 +3103,10 @@ let PRCC = new Map();   /* prompt number -> the competitors whose pages the answ
 const lazyP = (cfg, key, mk) => { cfg.lazy = async () => { if (key === 'pg') await ensure('nmc'); if (key === 'ci') await ensure('nmp'); if (key === 'pr') { const ci = await unpack(PM.ci); PRCC = new Map(); ci.rows.forEach(a => { const o = a[11] < 0 ? '' : ci.d.of[a[11]]; if (o && o !== 'Adani') { let st = PRCC.get(a[0]); if (!st) PRCC.set(a[0], st = new Set()); st.add(o); } }); } const d = await unpack(PM[key]); cfg.rows = mk(d); initView(cfg); cfg.ready = true; }; return cfg; };
 const sTag = t => t ? stag(t) : dash();
 const PM_NUMS = PM.nums.map(String);
+/* Industry = the Topic from the client's keyword sheet, for each Non-branded prompt */
+const NO_IND = 'No topic in the sheet', IND_OF = new Map();
+DATA.pmN.kc.t.forEach(t => t[1].forEach(k => k[4].forEach(n => IND_OF.set(n, t[0] == null ? NO_IND : t[0]))));
+const IND_ORDER = DATA.pmN.kc.t.map(t => t[0] == null ? NO_IND : t[0]).sort((a, b) => (a === NO_IND) - (b === NO_IND));
 
 /* --- Prompts --- */
 VIEWS.nmp = lazyP({
@@ -3117,9 +3121,10 @@ VIEWS.nmp = lazyP({
   },
   hay: r => r.prompt,
   defaultSort: { key: 'row', dir: 'asc' },
-  sorts: { row: { label: 'Original order', get: r => r.n }, prompt: { label: 'Prompt', get: r => r.prompt }, intent: { label: 'Intent', get: r => r.intent }, cov: { label: 'Brand coverage %', get: r => r.cov }, avg: { label: 'Brand sentiment (avg)', get: r => r.avg }, bm: { label: 'Brand mentions', get: r => r.bm }, tm: { label: 'Total mentions', get: r => r.tm }, as: { label: 'Answer score', get: r => r.as }, scored: { label: 'Scored answers', get: r => r.scored } },
+  sorts: { row: { label: 'Original order', get: r => r.n }, prompt: { label: 'Prompt', get: r => r.prompt }, intent: { label: 'Intent', get: r => r.intent }, ind: { label: 'Industry', get: r => r.ind }, cov: { label: 'Brand coverage %', get: r => r.cov }, avg: { label: 'Brand sentiment (avg)', get: r => r.avg }, bm: { label: 'Brand mentions', get: r => r.bm }, tm: { label: 'Total mentions', get: r => r.tm }, as: { label: 'Answer score', get: r => r.as }, scored: { label: 'Scored answers', get: r => r.scored } },
   filters: [
     { type: 'multi', key: 'intent', label: 'Intent', get: r => r.intent, order: INTENTS },
+    { type: 'multi', key: 'ind', label: 'Industry', get: r => r.ind, order: IND_ORDER },
     { type: 'multi', key: 'tone', label: 'Brand sentiment (avg)', get: r => toneOf(r.avg), order: TONES },
     { type: 'multi', key: 'atone', label: 'Answer sentiment (avg)', get: r => toneOf(r.aavg), order: TONES },
     { type: 'multi', key: 'band', label: 'Brand coverage %', get: r => covBand(r.cov), order: COV_BANDS },
@@ -3140,6 +3145,7 @@ VIEWS.nmp = lazyP({
     { key: 'row', label: '#', cls: 'rn', cell: r => r.n, sort: 'row' },
     { key: 'prompt', label: 'Prompt', sort: 'prompt', cls: 'strong', cell: r => h('div', { class: 'clamp', style: 'min-width:320px' }, r.prompt) },
     { key: 'intent', label: 'Intent', sort: 'intent', cell: r => r.intent ? h('span', { class: 'tag tn' }, r.intent) : dash() },
+    { key: 'ind', label: 'Industry', sort: 'ind', cell: r => r.ind ? h('span', { class: 'tag t1' }, r.ind) : dash() },
     { key: 'cov', label: 'Brand coverage %', num: true, sort: 'cov', cell: r => barNum(r.cov, 100, '%') },
     { key: 'avg', label: 'Brand sentiment (avg)', num: true, sort: 'avg', cell: r => r.avg == null ? dash() : sgn(r.avg) },
     { key: 'fav', label: 'Favourable', num: true, cell: r => numCell(r.fav) },
@@ -3218,7 +3224,7 @@ VIEWS.nmp = lazyP({
 }, 'pr', d => {
   const D = d.d, V = VIEWS.nmp; V.prov = d.prov; V.ansBy = new Map();
   d.ans.forEach(a => { let l = V.ansBy.get(a[0]); if (!l) V.ansBy.set(a[0], l = []); l.push({ prov: D.prov[a[1]], sent: L(D.sent, a[2]), none: a[2] === -2, score: a[3], ex: a[4] }); });
-  return d.rows.map(a => ({ r: a[0], n: a[0], prompt: a[1], cov: a[2], avg: a[3], fav: a[4], neu: a[5], unf: a[6], bm: a[7], tm: a[8], as: a[9], aavg: a[10], afav: a[11], aneu: a[12], aunf: a[13], scored: a[14], intent: L(D.intent, a[15]), cc: PRCC.has(a[0]) ? PRCC.get(a[0]).size : 0, comp: PRCC.has(a[0]) ? [...PRCC.get(a[0])].join(', ') : '' }));
+  return d.rows.map(a => ({ r: a[0], n: a[0], prompt: a[1], cov: a[2], avg: a[3], fav: a[4], neu: a[5], unf: a[6], bm: a[7], tm: a[8], as: a[9], aavg: a[10], afav: a[11], aneu: a[12], aunf: a[13], scored: a[14], intent: L(D.intent, a[15]), cc: PRCC.has(a[0]) ? PRCC.get(a[0]).size : 0, comp: PRCC.has(a[0]) ? [...PRCC.get(a[0])].join(', ') : '', ind: IND_OF.get(a[0]) || NO_IND }));
 });
 
 /* --- Citations --- */
